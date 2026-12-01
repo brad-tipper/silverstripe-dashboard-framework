@@ -69,10 +69,16 @@
     overflow-wrap: anywhere;
 }
 
-.bt-card__table th {
+/* The CMS upper-cases and recolours every th; a row label is ordinary text. */
+.bt-card .bt-card__table th {
     padding-right: 12px;
+    background: none;
+    color: inherit;
+    font-size: inherit;
     font-weight: 400;
+    letter-spacing: normal;
     text-align: left;
+    text-transform: none;
 }
 
 .bt-card__table td {
