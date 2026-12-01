@@ -1,0 +1,101 @@
+/* Everything is namespaced under bt- so it cannot leak into the rest of the CMS.
+   Restyle a project's dashboard by overriding these custom properties. */
+.bt-dashboard {
+    --bt-gap: 16px;
+    --bt-surface: #fff;
+    --bt-border: #dbe0e9;
+    --bt-text: #303a4b;
+    --bt-muted: #66758c;
+    --bt-radius: 8px;
+    --bt-error: #c0392b;
+
+    display: grid;
+    gap: var(--bt-gap);
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    align-items: stretch;
+}
+
+.bt-card {
+    grid-column: span 1;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    padding: 20px;
+    background: var(--bt-surface);
+    border: 1px solid var(--bt-border);
+    border-radius: var(--bt-radius);
+    color: var(--bt-text);
+}
+
+.bt-card--w2 { grid-column: span 2; }
+.bt-card--w3 { grid-column: span 3; }
+.bt-card--w4 { grid-column: span 4; }
+
+.bt-card__title {
+    margin: 0 0 8px;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.bt-card__value {
+    margin: 0 0 8px;
+    font-size: 40px;
+    font-weight: 700;
+    line-height: 1.1;
+    font-variant-numeric: tabular-nums;
+    overflow-wrap: anywhere;
+}
+
+.bt-card__description,
+.bt-card__empty,
+.bt-dashboard__empty {
+    margin: 0;
+    color: var(--bt-muted, #66758c);
+    font-size: 13px;
+}
+
+.bt-card__table {
+    width: 100%;
+    margin-top: 12px;
+    border-collapse: collapse;
+    font-size: 13px;
+}
+
+.bt-card__table th,
+.bt-card__table td {
+    padding: 8px 0;
+    border-top: 1px solid var(--bt-border);
+    vertical-align: top;
+    overflow-wrap: anywhere;
+}
+
+.bt-card__table th {
+    padding-right: 12px;
+    font-weight: 400;
+    text-align: left;
+}
+
+.bt-card__table td {
+    font-weight: 600;
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+}
+
+.bt-card__empty { margin-top: 12px; }
+
+.bt-card--error { border-color: var(--bt-error); }
+
+/* The breakpoints allow for the width the CMS menu takes. */
+@media (max-width: 1200px) {
+    .bt-dashboard { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .bt-card--w3,
+    .bt-card--w4 { grid-column: span 2; }
+}
+
+@media (max-width: 700px) {
+    .bt-dashboard { grid-template-columns: minmax(0, 1fr); }
+    .bt-card,
+    .bt-card--w2,
+    .bt-card--w3,
+    .bt-card--w4 { grid-column: span 1; }
+}

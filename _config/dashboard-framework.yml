@@ -1,0 +1,15 @@
+---
+Name: dashboard-framework
+---
+# Always loaded, so the styles are there when the CMS switches to the dashboard without a full page load.
+SilverStripe\Admin\LeftAndMain:
+  extra_requirements_css:
+    - 'bradtipper/silverstripe-dashboard-framework:client/css/dashboard.css'
+---
+# /admin opens the dashboard. A project can point default_panel elsewhere.
+Name: dashboard-framework-default-panel
+After:
+  - '#cmsdefaultadmin'
+---
+SilverStripe\Admin\AdminRootController:
+  default_panel: BradTipper\DashboardFramework\DashboardAdmin

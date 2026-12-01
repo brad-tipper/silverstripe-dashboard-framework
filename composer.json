@@ -1,0 +1,32 @@
+{
+  "name": "bradtipper/silverstripe-dashboard-framework",
+  "description": "A small framework for building dashboards of cards in the Silverstripe 6 CMS.",
+  "type": "silverstripe-vendormodule",
+  "license": "BSD-3-Clause",
+  "keywords": ["silverstripe", "dashboard", "admin", "cms", "cards"],
+  "require": {
+    "php": "^8.3",
+    "silverstripe/framework": "^6.0",
+    "silverstripe/admin": "^3.0"
+  },
+  "require-dev": {
+    "phpunit/phpunit": "^11.3"
+  },
+  "autoload": {
+    "psr-4": {
+      "BradTipper\\DashboardFramework\\": "src/"
+    }
+  },
+  "autoload-dev": {
+    "psr-4": {
+      "BradTipper\\DashboardFramework\\Tests\\": "tests/"
+    }
+  },
+  "extra": {
+    "expose": [
+      "client/css"
+    ]
+  },
+  "minimum-stability": "dev",
+  "prefer-stable": true
+}
