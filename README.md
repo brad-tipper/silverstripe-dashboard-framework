@@ -1,3 +1,5 @@
+> **Beta:** this repo is considered beta and should not be used in production.
+
 # silverstripe-dashboard-framework
 
 A small framework for building dashboards of cards in the Silverstripe 6 CMS. The module provides the screen, the card classes, the markup and the styles. Your project provides the data.
